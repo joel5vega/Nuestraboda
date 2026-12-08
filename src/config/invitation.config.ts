@@ -17,20 +17,40 @@ export const invitation = {
 
   // ── Pareja / anfitriones ──────────────────────────────────────────────────
   couple: {
-    first:  "Joel Pablo",
-    second: "Betania",
+    first:  "David",
+    second: "Leyda",
+     initials: "D & L",  
     tagline: "Una nueva historia comienza",
     splashButton: "Abrir invitación",
   },
-
+   splash: {
+  palette: {
+    bg: "#35402E",            // fondo de pantalla (verde bosque oscuro del sobre en sombra)
+    bgGlow: "rgba(170,182,155,0.20)",
+    paper: "#FAF7F0",         // tarjeta (crema de la invitación)
+    paperEdge: "#E9E2D6",
+    dustyBlue: "#9AA78E",     // líneas y esquinas (salvia de las hojas)
+    dustyBlueDeep: "#5F6B52", // iniciales del sobre (salvia oscuro)
+    dustyRose: "#7A8A6A",     // símbolo & (salvia medio, antes era rosado)
+    dustyRoseSoft: "#C2CDB4", // estrellas (salvia muy claro)
+    frenchBlue: "#6F7D5E",    // botón (hover) (verde salvia botón)
+    navy: "#2B3326",          // texto del botón
+    ink: "#232D1E",           // nombres (verde casi negro de OLIVIA / JAMES)
+    muted: "#7C8670",         // fecha y lugar
+    champagne: "#B3A985",     // ornamento y estrellas (tallo dorado-verdoso del eucalipto)
+    envelope: "#8D9A80",      // sobre (verde salvia, como el de la imagen)
+    envelopeDeep: "#76836A",  // solapa del sobre
+    mist: "#E8E3D8",
+  },
+},
   // ── Fecha (ISO local) y textos derivados ──────────────────────────────────
   date: {
-    iso: "2026-08-01T12:00:00",
-    long:  "1 de agosto de 2026",
-    upper: "1 DE AGOSTO, 2026",
-    short: "01 · 08 · 2026",
-    time:  "12:00 PM",
-    rsvpDeadline: "30 de Julio, 2026",
+    iso: "2027-01-16T13:00:00",
+    long:  "16 de enero de 2027",
+    upper: "16 DE ENERO, 2027",
+    short: "16 · 01 · 2027",
+    time:  "13:00 PM",
+    rsvpDeadline: "9 de Enero, 2027",
     hideRsvpAfterEvent: true,                        // oculta RSVP y galería tras la fecha
   },
 
@@ -61,42 +81,41 @@ export const invitation = {
 
   // ── Programa (icon = clave de scheduleIcons en Schedule.tsx) ──────────────
   schedule: [
-    { time: "12:00 PM", event: "Ceremonia", icon: "ring"  },
-    { time: "3:00 PM",  event: "Vals",      icon: "music" },
-    { time: "5:00 PM",  event: "Palabra",   icon: "book"  },
+    { time: "1:00 PM", event: "Ceremonia", icon: "ring"  },
+    { time: "3:00 PM",  event: "Sesión de fotos",      icon: "music" },
+    { time: "4:00 PM",  event: "Recepción",   icon: "book"  },
+    { time: "5:00 PM",  event: "Vals",   icon: "music"  },
     { time: "7:00 PM",  event: "Cena",      icon: "food"  },
     { time: "8:00 PM",  event: "Torta",     icon: "cake"  },
-    { time: "8:30 PM",  event: "Despedida", icon: "car"   },
+    { time: "9:00 PM",  event: "Despedida", icon: "car"   },
   ] as { time: string; event: string; icon: "ring"|"music"|"book"|"food"|"cake"|"car" }[],
 
   // ── Historia ──────────────────────────────────────────────────────────────
   story: {
-    quote: ["Siguiendo la verdad en amor", "crezcamos en Cristo.", "Efesios 4:15"],
+    quote: ["Las muchas aguas", "no podrán apagar el amor", "Cantares 8:7"],
     milestones: [
       { year: "2017",     title: "El Comienzo de la Aventura", desc: "Dos almas opuestas se encontraron… y todo cambió.",                icon: "✦"  },
       { year: "2019",     title: "Un Propósito Compartido",    desc: "Servir juntos reveló lo que el corazón ya sabía.",                 icon: "🔥" },
       { year: "2025",     title: "Reencuentro en Perú",        desc: "Perú fue testigo de un reencuentro que el cielo ya tenía escrito.", icon: "🗺️" },
       { year: "2026",     title: "La Noche del Gran Sí",       desc: "Bajo la lluvia, un «sí» que reescribió nuestro destino.",          icon: "💍" },
-      { year: "Agosto 1", title: "Nuestro Pacto en Cristo",    desc: "Hoy, ante Cristo y ante ustedes, nuestra historia se vuelve una.", icon: "✝️" },
+      { year: "Enero 16", title: "Nuestro Pacto en Cristo",    desc: "Hoy, ante Cristo y ante ustedes, nuestra historia se vuelve una.", icon: "✝️" },
     ],
   },
 
   // ── Versículo / cierre ────────────────────────────────────────────────────
   footer: {
     verse: [
-      "Porque Dios se casará con ella,",
-      "como se casa un joven con su novia;",
-      "Dios la reconstruirá y vivirá feliz con ella,",
-      "como vive feliz el marido con su esposa.",
+      "Las muchas aguas",
+      "no podrán apagar el amor,",
     ],
-    verseRef: "— Isaías 62:5",
+    verseRef: "— Cantares 8:7",
     credit: { label: "Joel", url: "https://joel5vega.github.io" },
   },
 
   // ── RSVP (Google Apps Script propio de cada invitación) ───────────────────
   rsvp: {
     endpoint: "https://script.google.com/macros/s/AKfycbwPRR8OShetBXmXNtqgkgFnOveNJv550ib7NhkW_DL42m5uhcVDXWtaC2oJF1dHkbstQw/exec",
-    successMessage: "Tu asistencia ha sido confirmada. ¡Nos vemos el 1 de agosto para celebrar juntos!",
+    successMessage: "Tu asistencia ha sido confirmada. ¡Nos vemos el 16 de enero  para celebrar juntos!",
   },
 
   // ── Música (archivo en /public/assets) ────────────────────────────────────

@@ -111,7 +111,7 @@ export function Navbar() {
             whiteSpace:  "nowrap",
           }}
         >
-          J &amp; B
+          D &amp; L
         </button>
 
         {/* Links desktop — solo visibles al scrollear */}

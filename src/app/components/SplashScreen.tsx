@@ -9,31 +9,7 @@ type Phase =
   | "content-reveal"
   | "exiting";
 
-const palette = {
-  bg: "#10305a",
-  bgGlow: "rgba(126, 146, 174, 0.16)",
-
-  paper: "#F7F1EC",
-  paperEdge: "#E8DDD3",
-
-  dustyBlue: "#7E92AE",
-  dustyBlueDeep: "#5F7390",
-
-  dustyRose: "#B88D90",
-  dustyRoseSoft: "#D8BEC3",
-
-  frenchBlue: "#3F6FB6",
-  navy: "#1F2F4A",
-
-  ink: "#4B4A52",
-  muted: "#8D847E",
-
-  champagne: "#B79A6A",
-  envelope: "#D9C7BA",
-  envelopeDeep: "#BFA99A",
-
-  mist: "#E6E1E7",
-};
+const palette = invitation.splash.palette;
 
 const AnimatedName = ({ name, delay = 0 }: { name: string; delay?: number }) => (
   <span style={{ display: "inline-block" }}>
@@ -462,7 +438,7 @@ export function SplashScreen({
                     whiteSpace: "nowrap",
                   }}
                 >
-                  B &amp; J
+                  {invitation.couple.initials}
                 </div>
               </div>
 

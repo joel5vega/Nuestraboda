@@ -106,9 +106,7 @@ export function Footer() {
           <div style={{ marginTop: "2.5rem", display: "flex", alignItems: "center",
                         justifyContent: "center", flexWrap: "wrap", gap: "0.4rem",
                         ...anim("0.42s") }}>
-            <span style={S.bottom}>Hecho con</span>
-            <HeartIcon />
-            <span style={S.bottom}>por</span>
+            <span style={S.bottom}>Desarrollado por</span>
             <a
               href={invitation.footer.credit.url}
               target="_blank"
