@@ -1,7 +1,7 @@
+import { invitation } from "../../config/invitation.config";
 import { useEffect, useRef } from "react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { colors, fonts, gradients, shadows } from "../../styles/theme";
-import venueImage from "../../assets/frontis-jiwasa.png";
 
 // ─── Íconos ──────────────────────────────────────────────────────────────────
 
@@ -145,7 +145,7 @@ const revealStyle: React.CSSProperties = {
 // Consulta usada para el embed público de Google Maps (no requiere API key).
 // Si más adelante consigues coordenadas exactas (lat,lng), reemplaza el valor
 // de MAP_QUERY por "lat,lng" para mayor precisión.
-const MAP_QUERY = "Jiwasa Centro de Eventos, Achocalla, La Paz, Bolivia";
+const MAP_QUERY = invitation.venue.mapQuery;
 const MAP_EMBED_SRC = `https://www.google.com/maps?q=${encodeURIComponent(
   MAP_QUERY
 )}&output=embed`;
@@ -175,13 +175,13 @@ export function EventDetails() {
   return (
     <section style={S.section}>
       <div style={{ maxWidth: "760px", margin: "0 auto" }}>
-        <h2 style={S.heading}>Acompáñanos en este día especial</h2>
+        <h2 style={S.heading}>{invitation.venue.heading}</h2>
 
         <div ref={cardRef} style={{ ...S.card, ...revealStyle }}>
           <div style={S.imageWrap}>
             <ImageWithFallback
-              src={venueImage}
-              alt="Jiwasa - Achocalla"
+              src={invitation.images.venue}
+              alt={invitation.venue.name}
               className="w-full h-full object-cover"
             />
             <div
@@ -194,23 +194,23 @@ export function EventDetails() {
           </div>
 
           <div style={S.cardBody}>
-            <p style={S.cardLabel}>Ceremonia &amp; Recepción</p>
-            <h3 style={S.venueName}>Jiwasa</h3>
+            <p style={S.cardLabel}>{invitation.venue.label}</p>
+            <h3 style={S.venueName}>{invitation.venue.name}</h3>
 
             <div style={S.infoList}>
               <div style={S.infoRow}>
                 <ClockIcon />
-                <span style={S.infoText}>12:00 PM · 1 de agosto de 2026</span>
+                <span style={S.infoText}>{invitation.date.time} · {invitation.date.long}</span>
               </div>
 
               <div style={S.infoRow}>
                 <MapPinIcon />
-                <span style={S.infoText}>Carretera El Alto - Mallasilla, Achocalla</span>
+                <span style={S.infoText}>{invitation.venue.address}</span>
               </div>
             </div>
 
             <p style={S.note}>
-              Les pedimos llegar 15 minutos antes para comenzar puntualmente este momento tan especial.
+              {invitation.venue.note}
             </p>
 
             <div style={S.mapWrap}>
@@ -220,12 +220,12 @@ export function EventDetails() {
                 loading="lazy"
                 allowFullScreen
                 referrerPolicy="no-referrer-when-downgrade"
-                title="Ubicación de Jiwasa en Achocalla"
+                title={`Ubicación de ${invitation.venue.name}`}
               />
             </div>
 
             <a
-              href="https://maps.app.goo.gl/1fCM2CS4UvyX2B4y8?g_st=iw"
+              href={invitation.venue.mapLink}
               target="_blank"
               rel="noopener noreferrer"
               style={S.mapLink}

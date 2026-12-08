@@ -54,7 +54,7 @@ export function GiftSection() {
         }}
       >
         <img
-          src="assets/qr-regalo.jpeg"
+          src={`${import.meta.env.BASE_URL}assets/qr-regalo.jpeg`}
           alt="Código QR para regalo"
           style={{
             width: 190,

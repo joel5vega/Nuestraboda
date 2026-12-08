@@ -23,6 +23,7 @@ export const colors = {
   accentBlue:   "#748CAB",   // ← nuevo núcleo azul acero
   accentTeal:   "#3E6E96",   // hover, bordes activos
   accentLeaf:   "#3E6E96",
+  accentTealDim: "#2F5878",
 
   // Acentos secundarios (sin cambio)
   accentGold:   "#D4A85A",

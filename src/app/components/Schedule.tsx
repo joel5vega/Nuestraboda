@@ -1,3 +1,4 @@
+import { invitation } from "../../config/invitation.config";
 import { useEffect, useRef } from "react";
 import { colors, fonts, gradients } from "../../styles/theme";
 import { FaBookOpen, FaUtensils, FaCarSide } from "react-icons/fa6";
@@ -5,14 +6,11 @@ import { GiBigDiamondRing, GiMusicalNotes, GiCakeSlice } from "react-icons/gi";
 import type { IconType } from "react-icons";
 
 // ─── Solo los momentos más importantes del día ────────────────────────────────
-const scheduleItems: { time: string; event: string; Icon: IconType }[] = [
-  { time: "12:00 PM", event: "Ceremonia", Icon: GiBigDiamondRing },
-  { time: "3:00 PM",  event: "Vals",      Icon: GiMusicalNotes   },
-  { time: "5:00 PM",  event: "Palabra",   Icon: FaBookOpen       },
-  { time: "7:00 PM",  event: "Cena",      Icon: FaUtensils       },
-  { time: "8:00 PM",  event: "Torta",     Icon: GiCakeSlice      },
-  { time: "8:30 PM",  event: "Despedida", Icon: FaCarSide        },
-];
+const scheduleIcons: Record<string, IconType> = {
+  ring: GiBigDiamondRing, music: GiMusicalNotes, book: FaBookOpen,
+  food: FaUtensils, cake: GiCakeSlice, car: FaCarSide,
+};
+const scheduleItems = invitation.schedule.map(i => ({ ...i, Icon: scheduleIcons[i.icon] }));
 
 // ─── Styles ──────────────────────────────────────────────────────────────────
 

@@ -1,3 +1,4 @@
+import { invitation } from "../../config/invitation.config";
 import { useState, useEffect, useRef, useCallback ,forwardRef, useImperativeHandle } from "react";
 import { colors, fonts } from "../../styles/theme";
 
@@ -29,7 +30,7 @@ export const MusicPlayer = forwardRef<MusicPlayerHandle>(function MusicPlayer(_,
   const [showTooltip, setShowTooltip] = useState(false);
   const [bars,        setBars]        = useState([0.3, 0.5, 0.7, 0.4, 0.6]);
 
-  const audioRef = useRef(new Audio(`${import.meta.env.BASE_URL}assets/dandelion.mp3`));
+  const audioRef = useRef(new Audio(`${import.meta.env.BASE_URL}${invitation.music.file}`));
 const animFrameRef = useRef<number | null>(null);
 
 const startMusic = useCallback(async () => {
@@ -107,7 +108,7 @@ const stopMusic = useCallback(() => {
 
         {/* Link Spotify */}
         {/* <a
-          href="https://open.spotify.com/playlist/"
+          href={invitation.music.playlistUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="spotify-link"

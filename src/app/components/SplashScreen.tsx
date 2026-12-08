@@ -1,3 +1,4 @@
+import { invitation } from "../../config/invitation.config";
 import { useEffect, useState } from "react";
 
 type Phase =
@@ -239,7 +240,7 @@ export function SplashScreen({
                       margin: 0,
                     }}
                   >
-                    <AnimatedName name="Joel Pablo" delay={0.15} />
+                    <AnimatedName name={invitation.couple.first} delay={0.15} />
                   </h1>
 
                   <div
@@ -295,7 +296,7 @@ export function SplashScreen({
                       margin: 0,
                     }}
                   >
-                    <AnimatedName name="Betania" delay={0.72} />
+                    <AnimatedName name={invitation.couple.second} delay={0.72} />
                   </h1>
                 </div>
 
@@ -343,7 +344,7 @@ export function SplashScreen({
                     animation: "fadeIn 0.8s ease 1.45s forwards",
                   }}
                 >
-                  1 DE AGOSTO, 2026 · <br />JIWASA, ACHOCHALLA
+                  {invitation.date.upper} · <br />{invitation.venue.shortLocation}
                 </p>
 
                 <div
@@ -399,7 +400,7 @@ export function SplashScreen({
                       onMouseLeave={() => setBtnHover(false)}
                       onClick={handleEnter}
                     >
-                      Abrir invitación
+                      {invitation.couple.splashButton}
                     </button>
                   </div>
                 </div>

@@ -1,3 +1,4 @@
+import { invitation } from "../config/invitation.config";
 import { useState, useRef } from "react";
 import { colors }        from "../styles/theme";
 import { SplashScreen }  from "./components/SplashScreen";
@@ -15,7 +16,7 @@ import { PetalCanvas }   from "./components/PetalCanvas";
 import { RusticDivider } from "./components/RusticDivider"; 
 import { GiftSection } from "./components/GiftSection";
 
-const WEDDING_DATE = new Date("2026-08-01T12:00:00");
+const WEDDING_DATE = new Date(invitation.date.iso);
 
 function hasWeddingPassed(): boolean {
   return Date.now() >= WEDDING_DATE.getTime();
@@ -59,7 +60,7 @@ export default function App() {
   const [splashDone, setSplashDone] = useState(false);
   const musicRef = useRef<MusicPlayerHandle>(null);
   
-  const weddingPassed = hasWeddingPassed();
+  const weddingPassed = invitation.date.hideRsvpAfterEvent && hasWeddingPassed();
 
   return (
     <div style={{ fontFamily: "'Lato', sans-serif" }}>

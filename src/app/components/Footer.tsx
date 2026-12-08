@@ -1,3 +1,4 @@
+import { invitation } from "../../config/invitation.config";
 import { colors, fonts } from "../../styles/theme";
 
 /* ── Fuentes (añade en tu _document.tsx o index.html) ────────────────
@@ -80,12 +81,12 @@ export function Footer() {
           {/* Nombres */}
           <div style={{ display: "flex", alignItems: "baseline", justifyContent: "center",
                         flexWrap: "wrap", ...anim("0.1s"), marginBottom: "0.5rem" }}>
-            <span style={S.names}>Joel Pablo</span>
+            <span style={S.names}>{invitation.couple.first}</span>
             <span style={S.amp}>&amp;</span>
-            <span style={S.names}>Betania</span>
+            <span style={S.names}>{invitation.couple.second}</span>
           </div>
 
-          <p style={{ ...S.date, ...anim("0.18s") }}>01 · 08 · 2026</p>
+          <p style={{ ...S.date, ...anim("0.18s") }}>{invitation.date.short}</p>
 
           {/* Ornamento */}
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center",
@@ -97,11 +98,8 @@ export function Footer() {
 
           {/* Versículo */}
           <blockquote style={{ ...S.verse, ...anim("0.32s") }}>
-            "Porque Dios se casará con ella,<br />
-            como se casa un joven con su novia;<br />
-            Dios la reconstruirá y vivirá feliz con ella,<br />
-            como vive feliz el marido con su esposa."
-            <span style={S.verseRef}>— Isaías 62:5</span>
+            "{invitation.footer.verse.map((l, i) => <span key={i}>{l}<br /></span>)}"
+            <span style={S.verseRef}>{invitation.footer.verseRef}</span>
           </blockquote>
 
           {/* Barra inferior — todo en una sola línea */}
@@ -112,14 +110,14 @@ export function Footer() {
             <HeartIcon />
             <span style={S.bottom}>por</span>
             <a
-              href="https://joel5vega.github.io"
+              href={invitation.footer.credit.url}
               target="_blank"
               rel="noopener noreferrer"
               className="footer-link"
               style={S.link}
               aria-label="Sitio de Joel Vega (abre en nueva pestaña)"
             >
-              Joel
+              {invitation.footer.credit.label}
             </a>
           </div>
 

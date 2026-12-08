@@ -1,13 +1,8 @@
+import { invitation } from "../../config/invitation.config";
 import { useState, useEffect, useRef } from "react";
 import { colors, fonts } from "../../styles/theme";
 
-const navLinks = [
-  { label: "Inicio",           href: "#hero"     },
-  { label: "Evento",           href: "#event"    },
-  { label: "Programa",         href: "#schedule" },
-  { label: "Galería",          href: "#gallery"  },
-  { label: "RSVP",             href: "#rsvp"     },
-];
+const navLinks = invitation.nav;
 
 export function Navbar() {
   const [scrolled,   setScrolled]   = useState(false);

@@ -1,27 +1,10 @@
+import { invitation } from "../../config/invitation.config";
 import { useState, useEffect, useRef } from "react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
-import hands      from "../../assets/hands.jpg";
-import hugBlack   from "../../assets/hugBlack.jpg";
-import lookAbove  from "../../assets/lookAbove.jpg";
-import loveAndServe from "../../assets/loveAndServe.jpg";
-import sajama     from "../../assets/sajama.jpg";
-import jiwasa     from "../../assets/jiwasa.png";
 import  theme  from "../../styles/theme";
-import hug from "../../assets/hug.jpeg";
-import blueandwhite from "../../assets/blueandwhite.jpg";
-import together from "../../assets/together.jpeg";
 
 
-const photos = [
-  { src: hug,    alt: "Los anillos",             size: "tall" },
-  
-    {src: together,       alt: "Juntos para siempre",      size: "normal" },
-{ src: hands,        alt: "Ceremonia al aire libre", size: "normal"   },
-  { src: blueandwhite,       alt: "Decoración de mesa",      size: "tall" },
-
-  
-  // { src: hugBlack,     alt: "El baile",                size: "tall"   },
-];
+const photos = invitation.images.gallery;
 
 // ─── Estilos ────────────────────────────────────────────────────────────────
 

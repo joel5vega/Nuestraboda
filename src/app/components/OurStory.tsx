@@ -1,14 +1,9 @@
+import { invitation } from "../../config/invitation.config";
 import { useEffect, useRef } from "react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import theme from "../../styles/theme";
 
-const milestones = [
-  { year: "2017",     title: "El Comienzo de la Aventura", desc: "Dos almas opuestas se encontraron… y todo cambió.",                               icon: "✦"  },
-  { year: "2019",     title: "Un Propósito Compartido",    desc: "Servir juntos reveló lo que el corazón ya sabía.",                                  icon: "🔥" },
-  { year: "2025",     title: "Reencuentro en Perú",        desc: "Perú fue testigo de un reencuentro que el cielo ya tenía escrito.",                  icon: "🗺️" },
-  { year: "2026",     title: "La Noche del Gran Sí",       desc: "Bajo la lluvia, un «sí» que reescribió nuestro destino.",                           icon: "💍" },
-  { year: "Agosto 1", title: "Nuestro Pacto en Cristo",    desc: "Hoy, ante Cristo y ante ustedes, nuestra historia se vuelve una.",                  icon: "✝️" },
-];
+const milestones = invitation.story.milestones;
 
 // ─── Estilos ────────────────────────────────────────────────────────────────
 
@@ -67,13 +62,13 @@ export function OurStory() {
           {/* Imagen */}
           <div className="relative">
             <div className="relative rounded-sm overflow-hidden" style={S.imageShadow}>
-              <ImageWithFallback src={coupleImage} alt="Betania y Joel" className="w-full h-[500px] object-cover" />
+              <ImageWithFallback src={invitation.images.story} alt={`${invitation.couple.second} y ${invitation.couple.first}`} className="w-full h-[500px] object-cover" />
               <div className="absolute inset-0" style={S.imageOverlay} />
             </div>
             <div className="absolute -top-3 -left-3 w-20 h-20 border-t-2 border-l-2" style={{ borderColor: theme.leaf, opacity: 0.5 }} />
             <div className="absolute -bottom-3 -right-3 w-20 h-20 border-b-2 border-r-2" style={{ borderColor: theme.leaf, opacity: 0.5 }} />
             <div className="absolute bottom-6 left-6 right-6">
-              <p style={S.quote}>"Siguiendo la verdad en amor <br />crezcamos en Cristo.<br />Efesios 4:15"</p>
+              <p style={S.quote}>"{invitation.story.quote.map((l, i) => <span key={i}>{l}<br /></span>)}"</p>
             </div>
           </div>
 

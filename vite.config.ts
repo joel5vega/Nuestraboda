@@ -1,37 +1,37 @@
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
 import path from 'path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
+import { site } from './src/config/site.config'
 
-
-function figmaAssetResolver() {
+// Resuelve imports "figma:asset/<archivo>" hacia src/assets
+function figmaAssetResolver(): Plugin {
   return {
     name: 'figma-asset-resolver',
     resolveId(id) {
       if (id.startsWith('figma:asset/')) {
-        const filename = id.replace('figma:asset/', '')
-        return path.resolve(__dirname, 'src/assets', filename)
+        return path.resolve(__dirname, 'src/assets', id.replace('figma:asset/', ''))
       }
     },
   }
 }
 
-export default defineConfig({
-  plugins: [
-    figmaAssetResolver(),
-    // The React and Tailwind plugins are both required for Make, even if
-    // Tailwind is not being actively used – do not remove them
-    react(),
-    tailwindcss(),
-  ],
-  base: '/Nuestraboda/',
-  resolve: {
-    alias: {
-      // Alias @ to the src directory
-      '@': path.resolve(__dirname, './src'),
-    },
-  },
+// Sustituye %SITE_*% en index.html con los valores de site.config.ts
+function siteMeta(): Plugin {
+  const vars: Record<string, string> = {
+    SITE_TITLE: site.title, SITE_DESCRIPTION: site.description,
+    SITE_SHARE_TITLE: site.shareTitle, SITE_URL: site.url,
+    SITE_BASE: site.basePath, SITE_THEME_COLOR: site.themeColor, SITE_LOCALE: site.locale,
+  }
+  return {
+    name: 'site-meta',
+    transformIndexHtml: (html) => html.replace(/%(SITE_[A-Z_]+)%/g, (_, k) => vars[k] ?? ''),
+  }
+}
 
-  // File types to support raw imports. Never add .css, .tsx, or .ts files to this.
+export default defineConfig({
+  plugins: [figmaAssetResolver(), siteMeta(), react(), tailwindcss()],
+  base: site.basePath,
+  resolve: { alias: { '@': path.resolve(__dirname, './src') } },
   assetsInclude: ['**/*.svg', '**/*.csv'],
 })

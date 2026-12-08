@@ -1,6 +1,6 @@
+import { invitation } from "../../config/invitation.config";
 import { useEffect, useRef } from "react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
-import heroImage from "../../assets/jiwasa.png";   // ← .jpg no .png
 import { colors, fonts, gradients } from "../../styles/theme";
 
 const FloralDivider = () => (
@@ -127,8 +127,8 @@ export function HeroSection({ animate }: Props) {
           }}
         >
           <ImageWithFallback
-            src={heroImage}
-            alt="Jiwasa - Achocalla"
+            src={invitation.images.hero}
+            alt={invitation.venue.name}
             className="w-full h-full object-cover"
             style={{ objectPosition: "center 55%" }}
           />
@@ -161,9 +161,9 @@ export function HeroSection({ animate }: Props) {
             transform: "translateY(24px)",
           }}
         >
-          <p style={{ ...S.label, marginBottom: "1.5rem" }}>Una nueva historia comienza</p>
+          <p style={{ ...S.label, marginBottom: "1.5rem" }}>{invitation.couple.tagline}</p>
 
-          <h1 style={S.name}>Joel Pablo</h1>
+          <h1 style={S.name}>{invitation.couple.first}</h1>
 
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "1rem", margin: "0.5rem 0" }}>
             <div style={{ height: "1px", width: "60px", background: colors.accentBlue }} />
@@ -171,15 +171,15 @@ export function HeroSection({ animate }: Props) {
             <div style={{ height: "1px", width: "60px", background: colors.accentBlue }} />
           </div>
 
-          <h1 style={{ ...S.name, marginBottom: "2rem" }}>Betania</h1>
+          <h1 style={{ ...S.name, marginBottom: "2rem" }}>{invitation.couple.second}</h1>
 
           <FloralDivider />
 
           <div style={{ marginTop: "1.5rem", marginBottom: "1rem" }}>
-            <p style={S.date}>1 DE AGOSTO, 2026</p>
+            <p style={S.date}>{invitation.date.upper}</p>
           </div>
 
-          <p style={S.location}>JIWASA · ACHOCALLA</p>
+          <p style={S.location}>{invitation.venue.shortLocation}</p>
 
           {/* Scroll indicator — aparece después de que termina la intro */}
           <div style={{

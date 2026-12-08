@@ -1,7 +1,8 @@
+import { invitation } from "../../config/invitation.config";
 import { useState, useEffect } from "react";
 import theme from "../../styles/theme";
 
-const WEDDING_DATE = new Date("2026-08-01T12:00:00");
+const WEDDING_DATE = new Date(invitation.date.iso);
 
 function getTimeLeft() {
   const diff = WEDDING_DATE.getTime() - Date.now();
