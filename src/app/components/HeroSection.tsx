@@ -1,7 +1,8 @@
 import { invitation } from "../../config/invitation.config";
 import { useEffect, useRef } from "react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
-import { colors, fonts, gradients } from "../../styles/theme";
+// Textos sobre foto: usan la variante clara (colorsOnDark) de theme.ts
+import { colorsOnDark as colors, fonts, gradients } from "../../styles/theme";
 
 const FloralDivider = () => (
   <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.75rem", margin: "1rem 0" }}>
@@ -27,12 +28,14 @@ const LeafDecor = ({ style = {} }: { style?: React.CSSProperties }) => (
   </svg>
 );
 
+const SHADOW = "0 1px 3px rgba(0,0,0,0.55), 0 2px 18px rgba(0,0,0,0.5)";
+
 const S = {
-  label:     { color: colors.accentBlue,  fontFamily: fonts.sans,    letterSpacing: "0.4em",  fontSize: "0.7rem",  textTransform: "uppercase" as const },
-  name:      { fontFamily: fonts.display, fontSize: "clamp(3rem, 10vw, 6rem)", color: colors.textPrimary, lineHeight: 1.05, fontWeight: 400, textShadow: "0 2px 20px rgba(0,0,0,0.4)" },
+  label:     { color: colors.accentBlue,  fontFamily: fonts.sans,    letterSpacing: "0.4em",  fontSize: "0.7rem",  textTransform: "uppercase" as const, textShadow: SHADOW },
+  name:      { fontFamily: fonts.display, fontSize: "clamp(3rem, 10vw, 6rem)", color: colors.textPrimary, lineHeight: 1.05, fontWeight: 400, textShadow: "0 2px 4px rgba(0,0,0,0.5), 0 4px 28px rgba(0,0,0,0.55)" },
   ampersand: { color: colors.accentBlue,  fontFamily: fonts.display, fontSize: "1.5rem", fontStyle: "italic" as const },
-  date:      { fontFamily: fonts.serif,   fontSize: "clamp(1rem, 3vw, 1.4rem)", color: colors.accentBlue, letterSpacing: "0.15em" },
-  location:  { fontFamily: fonts.sans,    fontSize: "0.9rem", color: colors.accentBlue, letterSpacing: "0.2em", textTransform: "uppercase" as const },
+  date:      { fontFamily: fonts.serif,   fontSize: "clamp(1rem, 3vw, 1.4rem)", color: colors.accentBlue, letterSpacing: "0.15em", textShadow: SHADOW },
+  location:  { fontFamily: fonts.sans,    fontSize: "0.9rem", color: colors.accentBlue, letterSpacing: "0.2em", textTransform: "uppercase" as const, textShadow: SHADOW },
   scrollLbl: { color: colors.accentBlue,  fontFamily: fonts.sans, fontSize: "0.7rem", letterSpacing: "0.3em", textTransform: "uppercase" as const },
 } as const;
 
@@ -133,9 +136,13 @@ export function HeroSection({ animate }: Props) {
             style={{ objectPosition: "center 55%" }}
           />
           <div style={{ position: "absolute", inset: 0, background: gradients.heroOverlay }} />
-          <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 70% 70% at 50% 60%, transparent 30%, rgba(12,22,34,0.65) 100%)" }} />
+          <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 70% 70% at 50% 60%, transparent 30%, rgba(20,28,18,0.6) 100%)" }} />
           <div style={{ position: "absolute", inset: 0, opacity: 0.15, backgroundImage: `url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`, backgroundRepeat: "repeat" }} />
         </div>
+
+        {/* Velo detrás del texto: asegura contraste sin oscurecer toda la foto */}
+        <div style={{ position: "absolute", inset: 0, pointerEvents: "none",
+          background: "radial-gradient(ellipse 62% 52% at 50% 50%, rgba(18,26,16,0.5) 0%, rgba(18,26,16,0.25) 55%, transparent 100%)" }} />
 
         {/* Hojas decorativas */}
         <LeafDecor style={{ position: "absolute", top: "2rem",    left:  "2rem",  opacity: 0.5, transform: "rotate(-30deg)" }} />

@@ -10,6 +10,7 @@ import together    from "../assets/together.jpeg";
 import hands       from "../assets/hands.jpeg";
 import blueandwhite from "../assets/blueandwhite.jpeg";
 
+import fondoFloral from "../assets/fondo-floral.jpeg";
 import { site } from "./site.config";
 
 export const invitation = {
@@ -24,32 +25,51 @@ export const invitation = {
     splashButton: "Abrir invitación",
   },
    splash: {
-  palette: {
-    bg: "#CDDAC1",            // fondo - color principal de la textura
-    bgGlow: "rgba(205,218,193,0.55)",
-    paper: "#F5F7F5",         // tarjeta - casi blanco salvia para que resalte
-    paperEdge: "#D9E6CC",
-    dustyBlue: "#A8BFA0",     // líneas y esquinas - salvia medio
-    dustyBlueDeep: "#5A6455", // iniciales del sobre
-    dustyRose: "#5A6455",     // símbolo &
-    dustyRoseSoft: "#D9E6CC", // estrellas
-    frenchBlue: "#8AA07E",    // botón (hover)
-    navy: "#4A5448",          // texto del botón
-    ink: "#4A5448",           // nombres
-    muted: "#7A8478",         // fecha y lugar
-    champagne: "#B9A97A",     // ornamento (lo dejé dorado para contraste)
-    envelope: "#CDDAC1",      // sobre - color principal
-    envelopeDeep: "#A8BFA0",  // solapa del sobre
-    mist: "#EDEFEC",
+    useBackgroundImage: true,   // usa la 1.ª imagen de background.images como fondo
+    palette: {
+      bg: "#F5F4EF",            // fondo de pantalla (si no hay imagen)
+      bgGlow: "rgba(255,255,255,0.55)",
+      paper: "#FBFAF6",         // tarjeta
+      paperEdge: "#EFE9E2",
+      dustyBlue: "#A9B8A2",     // líneas y esquinas (decorativo)
+      dustyBlueDeep: "#3F4C37", // iniciales del sobre        (6.6:1)
+      dustyRose: "#8A4F4A",     // símbolo &                  (6.1:1)
+      dustyRoseSoft: "#E8C4BC", // estrellas
+      frenchBlue: "#3F5A35",    // botón al pasar el cursor   (7.4:1 con texto claro)
+      navy: "#26301F",          // texto del botón
+      ink: "#26301F",           // nombres                    (13:1)
+      muted: "#55604F",         // fecha y lugar              (6.3:1)
+      champagne: "#A58B4E",     // ornamento dorado (decorativo)
+      envelope: "#EBD7D0",      // sobre (rosa empolvado)
+      envelopeDeep: "#D9BEB6",  // solapa del sobre
+      mist: "#EDEFEC",
+    },
   },
-},
+
+  // ── Fondo de toda la página (se desplaza con el scroll) ───────────────────
+  // La imagen se repite hacia abajo; con mirror:true cada repetición se refleja
+  // verticalmente, así el empalme entre una y otra es invisible.
+  background: {
+    images: [fondoFloral] as string[],   // 1 o varias imágenes verticales (se alternan)
+    mirror: true,                        // refleja cada repetición (empalme invisible)
+    scale: 1.15,                         // 1 = ancho de pantalla · >1 = más grande, menos repeticiones
+    maxWidth: 820,                       // ancho máximo (px) en pantallas grandes
+    base: "#F5F4EF",                     // color del borde de la imagen (rellena los lados)
+
+    // Respaldo vectorial: solo se usa si "images" está vacío
+    washes: ["rgba(168,191,160,0.40)", "rgba(205,218,193,0.60)", "rgba(138,160,126,0.22)"],
+    leaf: "#7E9A6E", leafLight: "#A8BFA0", stem: "#6F8761", sprigs: true,
+
+    petals: ["#E8C4BC", "#F2D8D2", "#C9D3C2", "#B9A97A", "#DDBFB8", "#A8BFA0"],  // pétalos que caen
+  },
+
   // ── Fecha (ISO local) y textos derivados ──────────────────────────────────
   date: {
     iso: "2027-01-16T13:00:00",
     long:  "16 de enero de 2027",
     upper: "16 DE ENERO, 2027",
     short: "16 · 01 · 2027",
-    time:  "13:00 PM",
+    time:  "1:00 PM",
     rsvpDeadline: "9 de Enero, 2027",
     hideRsvpAfterEvent: true,                        // oculta RSVP y galería tras la fecha
   },
@@ -82,7 +102,7 @@ export const invitation = {
   // ── Programa (icon = clave de scheduleIcons en Schedule.tsx) ──────────────
   schedule: [
     { time: "1:00 PM", event: "Ceremonia", icon: "ring"  },
-    { time: "3:00 PM",  event: "Sesión de fotos",      icon: "music" },
+    // { time: "3:00 PM",  event: "Sesión de fotos",      icon: "music" },
     { time: "4:00 PM",  event: "Recepción",   icon: "book"  },
     { time: "5:00 PM",  event: "Vals",   icon: "music"  },
     { time: "7:00 PM",  event: "Cena",      icon: "food"  },

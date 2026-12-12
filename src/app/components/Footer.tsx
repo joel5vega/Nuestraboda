@@ -31,8 +31,7 @@ const anim = (delay = "0s") => ({
 });
 
 const S = {
-  footer:   { background: colors.bgLight,
-              padding: "clamp(3rem,8vw,5rem) 1.5rem clamp(2.5rem,6vw,4rem)" },
+  // footer:   { background: colors.bgLight,               padding: "clamp(3rem,8vw,5rem) 1.5rem clamp(2.5rem,6vw,4rem)" },
   inner:    { maxWidth: "680px", margin: "0 auto", textAlign: "center" as const },
   names:    { fontFamily: "'Cormorant Garamond', Georgia, serif",
               fontSize: "clamp(2.4rem,7vw,4.2rem)", fontWeight: 400,

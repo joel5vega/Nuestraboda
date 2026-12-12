@@ -13,7 +13,7 @@ type FormData = {
 // ─── Estilos ─────────────────────────────────────────────────────────────────
 
 const S = {
-  section:   { background: `linear-gradient(to bottom, ${colors.bgDark}, ${colors.bgCard})`, padding: "1rem 1rem 5rem 1rem" },
+  // section:   { background: `linear-gradient(to bottom, ${colors.bgDark}, ${colors.bgCard})`, padding: "1rem 1rem 5rem 1rem" },
   label:     { fontFamily: fonts.sans, fontSize: "0.7rem", letterSpacing: "0.45em", textTransform: "uppercase" as const, color: colors.accentBlue, marginBottom: "0.75rem" },
   heading:   { fontFamily: fonts.display, color: colors.textPrimary, fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 400, fontStyle: "italic" as const, margin: "0 0 0.5rem" },
   deadline:  { fontFamily: fonts.serif, fontStyle: "italic" as const, color: colors.accentBlue, fontSize: "0.95rem", opacity: 0.8 },
@@ -140,7 +140,8 @@ export function RSVPForm() {
 
           {/* Header */}
           <div style={{ textAlign: "center", marginBottom: "3rem", animation: "fadeInUp 0.6s ease both" }}>
-            <h2 style={S.heading}>El mejor regalo es tu presencia</h2>
+            <h2 style={S.heading}>Queremos compartir este tiempo contigo</h2>
+            
             <p style={S.deadline}>Por favor confirma antes del <strong style={{ color: colors.accentBlue }}>{invitation.date.rsvpDeadline}</strong></p>
           </div>
 

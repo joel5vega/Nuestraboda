@@ -33,7 +33,7 @@ const ClockIcon = () => (
 
 const S = {
   section: {
-    background: colors.bgLight,
+    // background: colors.bgLight,
     padding: "1rem 1rem 5rem 1rem",
   },
   heading: {

@@ -1,90 +1,91 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// TEMA GLOBAL — Betania & Joel
+// TEMA GLOBAL — página clara sobre fondo vectorial
 // Edita solo este archivo para cambiar toda la paleta del sitio
 // ─────────────────────────────────────────────────────────────────────────────
 
 // ── 1. PALETA DE COLORES ─────────────────────────────────────────────────────
-
 export const colors = {
-  // Superficies - AHORA TODO CLARO CON EL COLOR PRINCIPAL
-  bgDark:       "#CDDAC1",   // verde salvia claro principal (antes #2E3829)
-  bgMid:        "#CDDAC1",
-  bgCard:       "#D9E6CC",   // tarjeta más clara
-  bgCardLight:  "#E8EFE2",
-  bgLight:      "#F5F7F5",   // crema salvia
+  // Superficies (la página es clara; el fondo vectorial va detrás)
+  bgDark:       "#2F3E2A",   // verde bosque: overlays, barra de navegación, botones
+  bgMid:        "#394A33",
+  bgCard:       "#26301F",   // (usado también como color de títulos)
+  bgCardLight:  "#4F6B43",
+  bgLight:      "#F5F4EF",   // color base = color de los bordes de la imagen de fondo
   bgWhite:      "#FFFFFF",
 
-  // Texto - ahora oscuro sobre fondo claro
-  textPrimary:  "#4A5448",   // sobre fondos claros (antes #F1EFEA)
-  textDark:     "#4A5448",   // verde gris oscuro
-  textMid:      "#5A6455",
-  textMuted:    "#7A8478",
+  // Texto sobre superficie clara  (contraste sobre #F6F8F3)
+  textPrimary:  "#26301F",   // 12.9:1  títulos y cuerpo
+  textDark:     "#26301F",
+  textMid:      "#3F4C37",   //  8.5:1
+  textMuted:    "#4E5A47",   //  6.6:1  (4.6:1 sobre el lavado más oscuro)
 
-  // Acentos principales (salvia)
-  accentBlue:   "#CDDAC1",   // color principal
-  accentTeal:   "#8AA07E",   // para hover y bordes activos
-  accentTealDim:"#A8BFA0",
-  accentLeaf:   "#8AA07E",
+  // Acentos (todos ≥ 4.5:1 sobre la página, aptos para texto)
+  accentBlue:   "#3F5A35",   //  7.0:1  etiquetas, enlaces
+  accentTeal:   "#2F4A28",   //  8.9:1  botones, íconos, hover
+  accentLeaf:   "#3F5A35",
+  accentTealDim:"#2F4428",
+  dustyBlue:    "#3F5A35",   // etiquetas pequeñas
 
   // Acentos secundarios
-  accentGold:   "#B9A97A",
-  accentTerra:  "#A98B6B",
-  accentSage:   "#CDDAC1",
+  accentGold:   "#66531D",   //  dorado apto para texto
+  accentTerra:  "#7E4540",   // rosa palo oscuro (texto)
+  accentSage:   "#6B7C5E",
   accentCafe:   "#8B7B5E",
 
+  // Decorativos (NO usar para texto: contraste < 3:1)
+  sageSoft:     "#A8BFA0",
+  sageWash:     "#CDDAC1",
+  goldSoft:     "#B9A97A",
+  blush:        "#E8C4BC",   // rosa suave (pétalos, detalles)
+
   // Utilidades
-  overlay:      "rgba(205,218,193,0.95)",
-  overlayMid:   "rgba(205,218,193,0.5)",
-  border:       "rgba(138,160,126,0.35)",
-  borderLight:  "rgba(138,160,126,0.15)",
-  divider:      "rgba(90,100,85,0.25)",
+  surface:      "rgba(255,255,255,0.58)",  // tarjetas translúcidas sobre el fondo
+  overlay:      "rgba(30,41,27,0.95)",
+  overlayMid:   "rgba(47,62,42,0.5)",
+  border:       "rgba(165,139,78,0.40)",   // hilo dorado
+  borderLight:  "rgba(165,139,78,0.20)",
+  divider:      "rgba(0,0,0,0.4)",
+} as const;
+
+// Misma paleta pero para texto sobre foto u oscuro (Hero, Navbar, reproductor)
+export const colorsOnDark = {
+  ...colors,
+  textPrimary:  "#F6F8F3",
+  textDark:     "#F6F8F3",
+  accentBlue:   "#CFDCC4",
+  accentTeal:   "#A8C09A",
+  accentLeaf:   "#A8C09A",
+  border:       "rgba(207,220,196,0.30)",
+  borderLight:  "rgba(207,220,196,0.14)",
 } as const;
 // ── 2. TIPOGRAFÍAS ───────────────────────────────────────────────────────────
 export const fonts = {
-  display: "'Cormorant Garamond', Georgia, serif",
-  serif:   "'Cormorant Garamond', Georgia, serif",
-  sans:    "'Lato', 'Helvetica Neue', sans-serif",
+  display: "'Cormorant Garamond', Georgia, serif", // nombres, títulos románticos
+  serif:   "'Crimson Text', Georgia, serif",      // fechas, citas, textos elegantes
+  sans:    "'Lato', 'Helvetica Neue', sans-serif",// labels, datos, UI
 } as const;
 
+// ── 3. SOMBRAS ───────────────────────────────────────────────────────────────
 export const shadows = {
-  card:    "0 8px 40px rgba(90,100,85,0.12)",
-  cardDark:"0 8px 32px rgba(90,100,85,0.20), inset 0 1px 0 rgba(255,255,255,0.5)",
-  image:   "8px 8px 0px rgba(138,160,126,0.2), 16px 16px 0px rgba(138,160,126,0.1)",
-  glow:    "0 0 20px rgba(138,160,126,0.2)",
-  splash:  "0 20px 60px rgba(90,100,85,0.25), 0 4px 16px rgba(90,100,85,0.15)",
+  card:    "0 8px 32px rgba(47,62,42,0.10)",
+  cardDark:"0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05)",
+  image:   "8px 8px 0px rgba(79,107,67,0.2), 16px 16px 0px rgba(79,107,67,0.1)",
+  glow:    "0 0 20px rgba(79,107,67,0.2)",
+  splash:  "0 20px 60px rgba(0,0,0,0.5), 0 4px 16px rgba(0,0,0,0.3)",
 } as const;
 
+// ── 4. GRADIENTES ────────────────────────────────────────────────────────────
 export const gradients = {
-  heroOverlay:   "linear-gradient(to bottom, rgba(205,218,193,0.72) 0%, rgba(205,218,193,0.55) 50%, rgba(205,218,193,0.8) 100%)",
-  imageOverlay:  "linear-gradient(to bottom, transparent 60%, rgba(205,218,193,0.6))",
-  sectionDark:   "linear-gradient(to bottom, #CDDAC1, #D9E6CC)",
-  cardDark:      "linear-gradient(135deg, #D9E6CC, #CDDAC1)",
-  cardDress:     "linear-gradient(135deg, #CDDAC1, #D9E6CC)",
-  lineLeft:      `linear-gradient(to right, transparent, #8AA07E)`,
-  lineRight:     `linear-gradient(to left,  transparent, #8AA07E)`,
-  flipCard:      "linear-gradient(160deg, #D9E6CC 0%, #CDDAC1 100%)",
-  cardHighlight: "linear-gradient(to bottom, rgba(255,255,255,0.4) 0%, transparent 50%)",
+  heroOverlay:   "linear-gradient(to bottom, rgba(26,36,23,0.62) 0%, rgba(26,36,23,0.55) 50%, rgba(26,36,23,0.78) 100%)",
+  imageOverlay:  "linear-gradient(to bottom, transparent 60%, rgba(47,62,42,0.6))",
+  sectionDark:   "linear-gradient(to bottom, #394A33, #2F3E2A)",
+  cardDark:      "linear-gradient(135deg, #4F6B43, #2F3E2A)",
+  cardDress:     "linear-gradient(135deg, #2F3E2A, #4F6B43)",
+  lineLeft:      `linear-gradient(to right, transparent, #4F6B43)`,
+  lineRight:     `linear-gradient(to left,  transparent, #4F6B43)`,
+  flipCard:      "linear-gradient(160deg, #4F6B43 0%, #2F3E2A 100%)",
+  cardHighlight: "linear-gradient(to bottom, rgba(255,255,255,0.04) 0%, transparent 50%)",
 } as const;
-
-// ── 6. DRESS CODE
-export const dressPalette = [
-  { color: colors.accentBlue,  label: "Salvia claro" },
-  { color: "#F5F7F5",          label: "Crema"        },
-  { color: "#A8BFA0",          label: "Gris sage"     },
-  { color: colors.accentCafe,  label: "Café rústico"  },
-  { color: colors.accentTeal,  label: "Verde oliva"   },
-] as const;
-
-// ── 7. PAGE BG - ya no oscuro
-export const pageBg = `linear-gradient(to bottom,
-  #CDDAC1  0%,
-  #D9E6CC  18%,
-  #E8EFE2  35%,
-  #F5F7F5  52%,
-  #E8EFE2 70%,
-  #D9E6CC  85%,
-  #CDDAC1  100%
-)`;
 
 // ── 5. RADIOS Y ESPACIADO ────────────────────────────────────────────────────
 export const radius = {
@@ -94,6 +95,14 @@ export const radius = {
   full: "9999px",
 } as const;
 
+// ── 6. DRESS CODE — paleta de colores sugerida para invitados ────────────────
+export const dressPalette = [
+  { color: "#A8BFA0",            label: "Salvia"       },
+  { color: "#F1EFEA",            label: "Crema"        },
+  { color: "#4F6B43",            label: "Verde bosque" },
+  { color: colors.goldSoft,      label: "Dorado suave" },
+  { color: colors.accentCafe,    label: "Café rústico" },
+] as const;
 
 // ── 7. EXPORT DEFAULT (compatibilidad con imports anteriores) ─────────────────
 // Mantiene el shape que ya usan HeroSection, OurStory, Gallery, CountdownTimer
@@ -103,7 +112,7 @@ const theme = {
     secondary: colors.accentSage,
     accent:   colors.accentTerra,
     gold:     colors.accentGold,
-    cream:    colors.textPrimary,
+    cream:    colors.textPrimary,   // = tinta oscura (texto sobre la página clara)
     muted:    colors.accentBlue,
     dark:     colors.bgDark,
   },
@@ -118,3 +127,6 @@ const theme = {
 };
 
 export default theme;
+
+// En tu gradients o directamente como variable
+export const pageBg = colors.bgLight;

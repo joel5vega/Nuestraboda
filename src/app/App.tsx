@@ -15,6 +15,7 @@ import { MusicPlayer, MusicPlayerHandle  }   from "./components/MusicPlayer";
 import { PetalCanvas }   from "./components/PetalCanvas";
 import { RusticDivider } from "./components/RusticDivider"; 
 import { GiftSection } from "./components/GiftSection";
+import { WatercolorBackground } from "./components/WatercolorBackground";
 
 const WEDDING_DATE = new Date(invitation.date.iso);
 
@@ -22,39 +23,13 @@ function hasWeddingPassed(): boolean {
   return Date.now() >= WEDDING_DATE.getTime();
 }
 
-// ── Wave helper ──────────────────────────────────────────────────────────────
-// fill = color de la SIGUIENTE sección
-const Wave = ({
-  fill,
-  variant = "wave",
-}: {
-  fill: string;
-  variant?: "wave" | "tilt" | "tilt-r" | "curve";
-}) => {
-  const paths = {
-    wave:    "M0,40 C150,80 350,0 500,40 C650,80 850,0 1000,40 L1000,80 L0,80 Z",
-    tilt:    "M0,0 L1000,55 L1000,80 L0,80 Z",
-    "tilt-r":"M0,55 L1000,0 L1000,80 L0,80 Z",
-    curve:   "M0,60 Q500,0 1000,60 L1000,80 L0,80 Z",
-  };
-  return (
-    <svg
-      viewBox="0 0 1000 80"
-      preserveAspectRatio="none"
-    style={{
-  position: "absolute",
-  bottom: "-1px",
-  left: 0,
-  width: "100%",
-  height: "80px",
-  display: "block",
-  zIndex: 2,
-}}
-    >
-      <path d={paths[variant]} fill={fill} />
-    </svg>
-  );
-};
+// Transición foto → fondo: degradado hacia el color base (sin cortes duros)
+const HeroFade = () => (
+  <div style={{
+    position: "absolute", left: 0, right: 0, bottom: -1, height: "120px", zIndex: 2,
+    background: `linear-gradient(to bottom, transparent, ${colors.bgLight})`,
+  }} />
+);
 
 export default function App() {
   const [splashDone, setSplashDone] = useState(false);
@@ -64,11 +39,12 @@ export default function App() {
 
   return (
     <div style={{ fontFamily: "'Lato', sans-serif" }}>
-      
       <SplashScreen onComplete={() => setSplashDone(true)} onEnter={() => musicRef.current?.play()}/>
       <PetalCanvas active={splashDone} fixed zIndex={50} />
 
       <div style={{
+        position:      "relative",
+        zIndex:        1,
         opacity:       splashDone ? 1 : 0,
         transition:    "opacity 0.8s ease",
         pointerEvents: splashDone ? "all" : "none",
@@ -78,48 +54,44 @@ export default function App() {
         {/* ── Hero ─── imagen → siguiente: bgDark */}
         <section id="hero" style={{ position: "relative" ,overflow: "hidden"}} >
           <HeroSection animate={splashDone} />
-          <Wave fill={colors.bgDark} variant="wave"  />
-        </section>
+          <HeroFade /></section>
+
+        {/* ── Zona con fondo que se desplaza con la página ── */}
+        <div style={{ position: "relative" }}>
+        <WatercolorBackground />
 
         {/* ── Countdown ─── bgDark → siguiente: bgLight */}
-        <section id="countdown" style={{ position: "relative", background: colors.bgDark }}>
-          <CountdownTimer />
-          <Wave fill={colors.bgLight} variant="curve" />
-        </section>
+        <section id="countdown" style={{ position: "relative", zIndex: 1 }}>
+          <CountdownTimer /></section>
 
         {/* ── Event ─── bgLight → siguiente: bgDark */}
-        <section id="event" style={{ position: "relative", background: colors.bgLight }}>
-          <EventDetails />
-          <Wave fill={colors.bgDark} variant="wave" />
-        </section>
+        <section id="event" style={{ position: "relative", zIndex: 1 }}>
+          <EventDetails /></section>
 
         {/* ── Schedule ─── bgDark → siguiente: bgLight */}
-        <section id="schedule" style={{ position: "relative", background: colors.bgDark }}>
+        <section id="schedule" style={{ position: "relative", zIndex: 1 }}>
           <Schedule />
-          {/* <Wave fill={colors.bgLight} variant="curve" /> */}
         </section>
                 {/* ── Gallery ─── bgLight → siguiente: bgDark */}
 {!weddingPassed && (
 
-        <section id="gallery" style={{ position: "relative", background: colors.bgLight }}>
-          <Gallery />
-          <Wave fill={colors.bgDark} variant="wave" />
-        </section>
+        <section id="gallery" style={{ position: "relative", zIndex: 1 }}>
+          <Gallery /></section>
 )}
 
         {/* ── RSVP ─── Se oculta después de la boda */}
         {!weddingPassed && (
-          <section id="rsvp" style={{ position: "relative", background: colors.bgDark }}>
+          <section id="rsvp" style={{ position: "relative", zIndex: 1 }}>
             <RSVPForm />
-            {/* <GiftSection /> */}
-            {/* <Wave fill={colors.bgDark} variant="curve" /> */}
+            <GiftSection />
           </section>
         )}
 
         {/* ── Footer ─── bgDark (sin wave, es el final) */}
-        <section id="footer" style={{ position: "relative", background: colors.bgDark ,overflow: "hidden"}}>
+        <section id="footer" style={{ position: "relative", zIndex: 1, overflow: "hidden" }}>
           <Footer />
         </section>
+        </div>
         <MusicPlayer ref={musicRef} />
       </div>
     </div>
