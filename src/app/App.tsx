@@ -96,7 +96,7 @@ export default function App() {
         {/* ── Schedule ─── bgDark → siguiente: bgLight */}
         <section id="schedule" style={{ position: "relative", background: colors.bgDark }}>
           <Schedule />
-          <Wave fill={colors.bgLight} variant="curve" />
+          {/* <Wave fill={colors.bgLight} variant="curve" /> */}
         </section>
                 {/* ── Gallery ─── bgLight → siguiente: bgDark */}
 {!weddingPassed && (

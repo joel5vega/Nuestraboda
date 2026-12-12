@@ -2,13 +2,13 @@
 // CONFIGURACIÓN DE LA INVITACIÓN
 // Único archivo (junto a theme.ts y src/assets) que cambia entre invitaciones.
 // ─────────────────────────────────────────────────────────────────────────────
-import heroImage   from "../assets/jiwasa.png";
+import heroImage   from "../assets/jiwasa.jpeg";
 import venueImage  from "../assets/frontis-jiwasa.png";
 import storyImage  from "../assets/together.jpeg";
 import hug         from "../assets/hug.jpeg";
 import together    from "../assets/together.jpeg";
-import hands       from "../assets/hands.jpg";
-import blueandwhite from "../assets/blueandwhite.jpg";
+import hands       from "../assets/hands.jpeg";
+import blueandwhite from "../assets/blueandwhite.jpeg";
 
 import { site } from "./site.config";
 
@@ -25,22 +25,22 @@ export const invitation = {
   },
    splash: {
   palette: {
-    bg: "#35402E",            // fondo de pantalla (verde bosque oscuro del sobre en sombra)
-    bgGlow: "rgba(170,182,155,0.20)",
-    paper: "#FAF7F0",         // tarjeta (crema de la invitación)
-    paperEdge: "#E9E2D6",
-    dustyBlue: "#9AA78E",     // líneas y esquinas (salvia de las hojas)
-    dustyBlueDeep: "#5F6B52", // iniciales del sobre (salvia oscuro)
-    dustyRose: "#7A8A6A",     // símbolo & (salvia medio, antes era rosado)
-    dustyRoseSoft: "#C2CDB4", // estrellas (salvia muy claro)
-    frenchBlue: "#6F7D5E",    // botón (hover) (verde salvia botón)
-    navy: "#2B3326",          // texto del botón
-    ink: "#232D1E",           // nombres (verde casi negro de OLIVIA / JAMES)
-    muted: "#7C8670",         // fecha y lugar
-    champagne: "#B3A985",     // ornamento y estrellas (tallo dorado-verdoso del eucalipto)
-    envelope: "#8D9A80",      // sobre (verde salvia, como el de la imagen)
-    envelopeDeep: "#76836A",  // solapa del sobre
-    mist: "#E8E3D8",
+    bg: "#CDDAC1",            // fondo - color principal de la textura
+    bgGlow: "rgba(205,218,193,0.55)",
+    paper: "#F5F7F5",         // tarjeta - casi blanco salvia para que resalte
+    paperEdge: "#D9E6CC",
+    dustyBlue: "#A8BFA0",     // líneas y esquinas - salvia medio
+    dustyBlueDeep: "#5A6455", // iniciales del sobre
+    dustyRose: "#5A6455",     // símbolo &
+    dustyRoseSoft: "#D9E6CC", // estrellas
+    frenchBlue: "#8AA07E",    // botón (hover)
+    navy: "#4A5448",          // texto del botón
+    ink: "#4A5448",           // nombres
+    muted: "#7A8478",         // fecha y lugar
+    champagne: "#B9A97A",     // ornamento (lo dejé dorado para contraste)
+    envelope: "#CDDAC1",      // sobre - color principal
+    envelopeDeep: "#A8BFA0",  // solapa del sobre
+    mist: "#EDEFEC",
   },
 },
   // ── Fecha (ISO local) y textos derivados ──────────────────────────────────

@@ -9,13 +9,13 @@ const photos = invitation.images.gallery;
 // ─── Estilos ────────────────────────────────────────────────────────────────
 
 const S = {
-  section:      { background: theme.colors.cream ,padding: "1rem 1rem 4.5rem 1rem" },
+  // section:      { background: theme.colors.cream ,padding: "1rem 1rem 4.5rem 1rem" },
   label:        { color: theme.leaf,            fontFamily: theme.fonts.sans,    letterSpacing: "0.4em" },
   heading:      { fontFamily: theme.fonts.display, color: theme.colors.dark + "1)", fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 400 },
   card:         { boxShadow: `0 4px 16px rgba(44,61,79,0.15)`, border: `1px solid rgba(74,127,165,0.15)` },
-  overlay:      { background: `rgba(44,61,79,0.5)` },
-  zoomBtn:      { background: `rgba(74,127,165,0.7)`, border: `1px solid ${theme.colors.primary}` },
-  lightboxBg:   { background: "rgba(28,42,58,0.95)" },
+  // overlay:      { background: `rgba(44,61,79,0.5)` },
+  // zoomBtn:      { background: `rgba(74,127,165,0.7)`, border: `1px solid ${theme.colors.primary}` },
+  // lightboxBg:   { background: "rgba(28,42,58,0.95)" },
   navBtn:       { border: `1px solid rgba(143,175,194,0.3)` },
   caption:      { color: theme.colors.primary, fontFamily: theme.fonts.serif, fontStyle: "italic" as const },
 } as const;
