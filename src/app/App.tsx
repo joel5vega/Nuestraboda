@@ -16,7 +16,7 @@ import { PetalCanvas }   from "./components/PetalCanvas";
 import { RusticDivider } from "./components/RusticDivider"; 
 import { GiftSection } from "./components/GiftSection";
 import { WatercolorBackground } from "./components/WatercolorBackground";
-
+import { DressCode } from "./components/DressCode";
 const WEDDING_DATE = new Date(invitation.date.iso);
 
 function hasWeddingPassed(): boolean {
@@ -83,6 +83,10 @@ export default function App() {
         {!weddingPassed && (
           <section id="rsvp" style={{ position: "relative", zIndex: 1 }}>
             <RSVPForm />
+                    {/* ── Código de vestimenta ── */}
+        <section id="dresscode" style={{ position: "relative", zIndex: 1 }}>
+          <DressCode />
+        </section>
             <GiftSection />
           </section>
         )}

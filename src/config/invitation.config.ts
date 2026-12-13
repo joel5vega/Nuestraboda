@@ -98,7 +98,29 @@ export const invitation = {
       { src: blueandwhite,  alt: "Decoración de mesa",      size: "tall"   },
     ] as { src: string; alt: string; size: "tall" | "normal" }[],
   },
-
+    gift: {
+    label: "Regalos",
+    lines: [
+      "El mejor regalo es su presencia en nuestro gran día.",
+      "Pero si desean hacernos un obsequio, pueden hacerlo mediante este código QR.",
+    ],
+    qr: "assets/qr-regalo.jpeg",       // archivo en public/assets/
+    qrAlt: "Código QR para regalo",
+    note: "Escanea el código",         // "" para ocultarlo
+  },
+  dressCode: {
+    title: "Código de vestimenta",
+    style: "Jardín",
+    paletteTitle: "Paleta de colores",
+    paletteName: "Verde olivo y arena",
+    colors: [
+      { color: "#556B2F", label: "Olivo oscuro" },
+      { color: "#708238", label: "Verde olivo"  },
+      { color: "#A3AD7C", label: "Olivo claro"  },
+      { color: "#D9C8A2", label: "Arena"        },
+      { color: "#EDE3CC", label: "Arena clara"  },
+    ],
+  },
   // ── Programa (icon = clave de scheduleIcons en Schedule.tsx) ──────────────
   schedule: [
     { time: "1:00 PM", event: "Ceremonia", icon: "ring"  },
