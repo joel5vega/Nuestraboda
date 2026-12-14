@@ -16,9 +16,9 @@ export function DressCode() {
         {d.style}
       </h2>
 
-      <p style={{ fontFamily: fonts.serif, fontSize: "1.05rem", color: colors.textMid, margin: "1.75rem 0 1.5rem" }}>
+      {/* <p style={{ fontFamily: fonts.serif, fontSize: "1.05rem", color: colors.textMid, margin: "1.75rem 0 1.5rem" }}>
         {d.paletteTitle}: <strong style={{ fontWeight: 600 }}>{d.paletteName}</strong>
-      </p>
+      </p> */}
 
       {/* Gama de colores */}
       {/* <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "0.6rem 0.5rem" }}>
