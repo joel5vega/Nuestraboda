@@ -21,7 +21,7 @@ export function DressCode() {
       </p>
 
       {/* Gama de colores */}
-      <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "0.6rem 0.5rem" }}>
+      {/* <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "0.6rem 0.5rem" }}>
         {d.colors.map((c) => (
           <div key={c.color} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "0.5rem" }}>
             <span style={{
@@ -33,7 +33,7 @@ export function DressCode() {
             </span>
           </div>
         ))}
-      </div>
+      </div> */}
     </div>
   );
 }
